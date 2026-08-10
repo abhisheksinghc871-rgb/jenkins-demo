@@ -1,0 +1,8 @@
+Project files:
+total 24
+drwxrwxr-x 4 ubuntu ubuntu 4096 Aug 10 09:05 .
+drwxr-x--- 5 ubuntu ubuntu 4096 Aug 10 08:07 ..
+drwxrwxr-x 7 ubuntu ubuntu 4096 Aug 10 07:58 .git
+-rw-rw-r-- 1 ubuntu ubuntu   65 Aug 10 07:58 README.md
+-rwxrwxr-x 1 ubuntu ubuntu  316 Aug 10 09:05 build.sh
+drwxrwxr-x 2 ubuntu ubuntu 4096 Aug 10 09:05 dist
