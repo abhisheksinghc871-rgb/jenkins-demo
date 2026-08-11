@@ -102,6 +102,29 @@ stage('Archive Artifacts') {
     }
 }
 
+	stage('Retry Demo') {
+    steps {
+        echo '=== RETRY DEMO ==='
+
+        retry(3) {
+            sh 'echo Simulating temporary failure'
+            sh 'exit 1'
+        }
+    }
+}
+
+stage('Timeout Demo') {
+    steps {
+        echo '=== TIMEOUT DEMO ==='
+
+        timeout(time: 5, unit: 'SECONDS') {
+            sh 'echo Starting long task'
+            sh 'sleep 10'
+            sh 'echo This line will never execute'
+        }
+    }
+}
+
 	stage('Deploy') {
    	    when {
        	 expression { params.ENVIRONMENT == 'prod' }
