@@ -37,15 +37,15 @@ pipeline {
         }
 
         stage('Test') {
-            when {
-                expression { params.SKIP_TESTS == false }
-            }
-            steps {
-                echo '=== TEST STAGE ==='
-                sh 'test -f dist/build-info.txt'
-                sh 'echo Test passed'
-            }
-        }
+    	    when {
+        	expression { params.SKIP_TESTS == false }
+    	    }
+    	    steps {
+       		 echo '=== TEST STAGE ==='
+       		 sh 'test -f dist/build-info.txt'
+       		 sh 'echo Test passed'
+   	    }
+	}
 
         stage('Summary') {
             steps {
@@ -55,6 +55,16 @@ pipeline {
                 echo "Build Number: ${env.BUILD_NUMBER}"
             }
         }
+
+	stage('Deploy') {
+   	    when {
+       	 expression { params.ENVIRONMENT == 'prod' }
+    }
+    steps {
+        echo '=== DEPLOY STAGE ==='
+        sh 'echo Deploying application to PRODUCTION'
+    }
+}
     }
 
     post {
