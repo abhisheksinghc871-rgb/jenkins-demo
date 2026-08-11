@@ -24,8 +24,8 @@ pipeline {
         stage('Test') {
             steps {
                 echo '=== TEST STAGE ==='
-                sh 'test -f dist/build-info-missing.txt'
-                sh 'echo Test passed: build-info-missing.txt exists'
+                sh 'test -f dist/build-info.txt'
+                sh 'echo Test passed: build-info.txt exists'
             }
         }
 
