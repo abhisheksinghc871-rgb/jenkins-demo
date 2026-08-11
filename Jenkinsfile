@@ -36,17 +36,29 @@ pipeline {
             }
         }
 
-        stage('Test') {
-    	    when {
-        	expression { params.SKIP_TESTS == false }
-    	    }
-    	    steps {
-       		 echo '=== TEST STAGE ==='
-       		 sh 'test -f dist/build-info.txt'
-       		 sh 'echo Test passed'
-   	    }
-	}
+	stage('Parallel Checks') {
+    parallel {
 
+        stage('Lint Check') {
+            steps {
+                echo '=== LINT CHECK ==='
+                sh 'echo Running lint simulation'
+                sh 'sleep 5'
+                sh 'echo Lint passed'
+            }
+        }
+
+        stage('Unit Test Check') {
+            steps {
+                echo '=== UNIT TEST CHECK ==='
+                sh 'test -f dist/build-info.txt'
+                sh 'sleep 5'
+                sh 'echo Unit tests passed'
+            }
+        }
+    }
+}
+        
         stage('Summary') {
             steps {
                 echo '=== SUMMARY ==='
