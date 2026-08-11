@@ -27,14 +27,24 @@ pipeline {
             }
         }
 
-        stage('Build') {
-            steps {
-                echo '=== BUILD STAGE ==='
-                echo "Building ${env.APP_NAME} for ${params.ENVIRONMENT}"
-                sh 'chmod +x build.sh'
-                sh './build.sh'
-            }
+        stage('Build in Docker') {
+    agent {
+        docker {
+            image 'alpine:3.20'
         }
+    }
+
+    steps {
+        echo '=== BUILD IN DOCKER STAGE ==='
+        echo "Building ${env.APP_NAME} for ${params.ENVIRONMENT}"
+
+        sh 'echo Running inside Docker container'
+        sh 'cat /etc/os-release'
+
+        sh 'chmod +x build.sh'
+        sh './build.sh'
+    }
+}
 
 	stage('Parallel Checks') {
     parallel {
