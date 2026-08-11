@@ -79,6 +79,17 @@ pipeline {
     }
 }
 
+stage('Archive Artifacts') {
+    steps {
+        echo '=== ARCHIVE STAGE ==='
+
+        archiveArtifacts(
+            artifacts: 'dist/**',
+            fingerprint: true
+        )
+    }
+}
+
 	stage('Deploy') {
    	    when {
        	 expression { params.ENVIRONMENT == 'prod' }
