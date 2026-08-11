@@ -108,7 +108,7 @@ stage('Archive Artifacts') {
 
         retry(3) {
             sh 'echo Simulating temporary failure'
-            sh 'exit 1'
+            sh 'echo Retry succeeded'
         }
     }
 }
