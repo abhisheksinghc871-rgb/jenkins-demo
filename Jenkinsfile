@@ -1,8 +1,22 @@
 pipeline {
     agent any
 
+    parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['dev', 'staging', 'prod'],
+            description: 'Select deployment environment'
+        )
+
+        booleanParam(
+            name: 'SKIP_TESTS',
+            defaultValue: false,
+            description: 'Skip test stage'
+        )
+    }
+
     environment {
-        APP_ENV = 'dev'
+        APP_NAME = 'jenkins-demo'
     }
 
     stages {
@@ -16,19 +30,31 @@ pipeline {
         stage('Build') {
             steps {
                 echo '=== BUILD STAGE ==='
+                echo "Building ${env.APP_NAME} for ${params.ENVIRONMENT}"
                 sh 'chmod +x build.sh'
                 sh './build.sh'
             }
         }
 
         stage('Test') {
+            when {
+                expression { params.SKIP_TESTS == false }
+            }
             steps {
                 echo '=== TEST STAGE ==='
                 sh 'test -f dist/build-info.txt'
-                sh 'echo Test passed: build-info.txt exists'
+                sh 'echo Test passed'
             }
         }
 
+        stage('Summary') {
+            steps {
+                echo '=== SUMMARY ==='
+                echo "Environment : ${params.ENVIRONMENT}"
+                echo "Skip Tests : ${params.SKIP_TESTS}"
+                echo "Build Number: ${env.BUILD_NUMBER}"
+            }
+        }
     }
 
     post {
@@ -39,11 +65,7 @@ pipeline {
             echo 'Pipeline failed!'
         }
         always {
-            echo 'This runs regardless of result'
-            echo "Build Number: ${env.BUILD_NUMBER}"
-            echo "Job Name: ${env.JOB_NAME}"
-            echo "Workspace: ${env.WORKSPACE}"
-            echo "Environment: ${env.APP_ENV}"
+            echo 'Build finished.'
         }
     }
 }
