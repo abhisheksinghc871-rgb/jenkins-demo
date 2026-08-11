@@ -55,6 +55,29 @@ pipeline {
                 echo "Build Number: ${env.BUILD_NUMBER}"
             }
         }
+	
+	stage('Credentials Demo') {
+    steps {
+        echo '=== CREDENTIALS DEMO ==='
+
+        withCredentials([
+            string(credentialsId: 'demo-secret', variable: 'MY_SECRET')
+        ]) {
+            sh 'echo Secret value is: $MY_SECRET'
+        }
+
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'demo-userpass',
+                usernameVariable: 'APP_USER',
+                passwordVariable: 'APP_PASS'
+            )
+        ]) {
+            sh 'echo Username is: $APP_USER'
+            sh 'echo Password is: $APP_PASS'
+        }
+    }
+}
 
 	stage('Deploy') {
    	    when {
